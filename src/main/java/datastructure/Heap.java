@@ -1,6 +1,6 @@
 package datastructure;
 /*
-    Implement a max-heap:
+    Implement a min-heap:
         -insert
         -heapifyUp - needed for insert
         -peek - returns the max item, without removing it
@@ -67,7 +67,7 @@ class Heap{
 
     public void heapifyUp(){
         int index = size-1;
-        while(hasParent(index)&&array[index]<parent(index)){
+        while(hasParent(index) && array[index]<parent(index)){
                 swap(array,index,getParentIndex(index));
                 index = getParentIndex(index);
         }
@@ -75,14 +75,14 @@ class Heap{
 
     public void heapifyDown(){
         int index = 0;
-        while(index<size&&hasLeftChild(index)){
-            int smallerIndex = array[index]<leftChild(index) ? index : getLeftChildIndex(index);
-            if(hasRightChild(index)){
-                smallerIndex = array[smallerIndex]<rightChild(index) ? smallerIndex : getRightChildIndex(index);
+        while(hasLeftChild(index)){
+            int smallerIndex = getLeftChildIndex(index);
+            if(hasRightChild(index)&&rightChild(index)<leftChild(index)){
+                smallerIndex = getRightChildIndex(index);
             }
-            if(smallerIndex==index){
+            if(array[index]<=array[smallerIndex]){
                 break;
-            }
+            } 
             swap(array,index,smallerIndex);
             index = smallerIndex;
         }
@@ -100,11 +100,11 @@ class Heap{
     }
 
     public long poll(){
-        long temp = array[0];
+        long result = array[0];
         array[0] = array[size-1];
         size--;
         heapifyDown();
-        return temp;
+        return result;
     }
 
     public boolean isEmpty(){
@@ -120,13 +120,14 @@ class Heap{
 
     public long[] heapSort(){
         long[] temp = Arrays.copyOf(array,array.length);
-        long[] result = new long[array.length];
+        int originalSize = size;
+        long[] result = new long[size];
         int idx=0;
         while(!isEmpty()){
             result[idx++]=poll();
         }
         array=temp;
-        size = array.length;
+        size = originalSize;
         return result;
     }
 

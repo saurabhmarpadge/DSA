@@ -45,8 +45,8 @@ class Node<T>{
              front = node;
              rear = node;
           } else {
-             node.next = front;
-             front = node;
+             rear.next = node;
+             rear = node;
           }
           size++;
       }

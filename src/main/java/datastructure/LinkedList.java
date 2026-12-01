@@ -265,11 +265,12 @@ public class LinkedList {
 
         void insertLast(int data){
             Node newNode = new Node(data);
-            Node curr = head;
-            if(curr==null){
+            if(head==null){
                 head = newNode;
                 return;
             }
+
+            Node curr = head;
             while(curr.next!=null){
                 curr = curr.next;
             }
@@ -374,16 +375,22 @@ public class LinkedList {
         }
 
         void removeValue(int target){
-            Node pred = null;
-            Node curr = this.head;
+
+            if(head==null){
+                return;
+            }
+            if(head.data==target){
+                head = head.next;
+                return;
+            }
+            Node curr = head;
             while(curr.next!=null){
-                if(curr.data==target){
-                    break;
+                if(curr.next.data==target){
+                    curr.next = curr.next.next;
+                    return;
                 }
-                pred = curr;
                 curr = curr.next;
             }
-            pred.next = pred.next.next;
         }
 
         void removeFirst(){
@@ -394,18 +401,16 @@ public class LinkedList {
             head = head.next;
         }
 
-        void revomeLast(){
+        void removeLast(){
             if(head==null||head.next==null){
                 head=null;
                 return;
-            }
-            Node prev = null;
-            Node curr = head;
-            while(curr.next!=null){
-                prev = curr;
+            }       
+            Node curr = head;       
+            while(curr.next.next!=null){
                 curr = curr.next;
             }
-            prev.next = null;
+            curr.next = null;
         }
 
         void removeAt(int position){
@@ -417,7 +422,7 @@ public class LinkedList {
                 return;
             }
             if(position>=this.size()-1){
-                revomeLast();
+                removeLast();
                 return;
             }
             Node curr = head;
